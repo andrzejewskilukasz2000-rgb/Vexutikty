@@ -3,6 +3,7 @@ package dev.vexutility;
 import dev.vexutility.config.ModConfig;
 import dev.vexutility.module.HighlighterModule;
 import dev.vexutility.module.CosmeticRenderer;
+import dev.vexutility.module.PlayerLocatorModule;
 import dev.vexutility.module.StarfallRenderer;
 import dev.vexutility.screen.VexUtilityScreen;
 import net.fabricmc.api.ClientModInitializer;
@@ -29,6 +30,7 @@ public final class VexUtilityClient implements ClientModInitializer {
         HighlighterModule.initialize();
         StarfallRenderer.initialize();
         CosmeticRenderer.initialize();
+        PlayerLocatorModule.initialize();
         openMenuKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
                 "key.vexutility.open_menu", GLFW.GLFW_KEY_RIGHT_ALT, KeyMapping.Category.MISC
         ));
@@ -37,6 +39,7 @@ public final class VexUtilityClient implements ClientModInitializer {
                 if (client.screen == null) client.setScreen(new VexUtilityScreen());
             }
             HighlighterModule.tick(client);
+            PlayerLocatorModule.tick(client);
         });
     }
 }
