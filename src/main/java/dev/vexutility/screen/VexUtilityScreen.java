@@ -1,76 +1,156 @@
 package dev.vexutility.screen;
 
 import dev.vexutility.config.ModConfig;
-import dev.vexutility.module.AutoCrystalModule;
-import dev.vexutility.module.AutoSwingModule;
 import dev.vexutility.module.HighlighterModule;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
 public final class VexUtilityScreen extends Screen {
+    private static final int PANEL_W = 464;
+    private static final int PANEL_H = 292;
+    private static final int ACCENT = 0xFFB77AFF;
+    private static final int TEXT = 0xFFF2EDF8;
+    private static final int MUTED = 0xFF9B93A8;
     private float openProgress;
-    private static final int PANEL_W = 310;
-    private static final int PANEL_H = 330;
+    private int selectedTab;
 
-    public VexUtilityScreen() { super(Component.literal("VEX Utility")); }
+    public VexUtilityScreen() {
+        super(Component.literal("VEX Utility"));
+    }
+
+    private int panelX() { return (width - PANEL_W) / 2; }
+    private int panelY() { return (height - PANEL_H) / 2 + Math.round((1.0F - openProgress) * 14.0F); }
 
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float delta) {
-        openProgress = Math.min(1.0F, openProgress + Math.max(0.025F, delta * 0.16F));
-        renderBackground(g, mouseX, mouseY, delta);
-        int x = (width - PANEL_W) / 2;
-        int y = (height - PANEL_H) / 2 + Math.round((1.0F - openProgress) * 18.0F);
-        g.fill(0, 0, width, height, 0x66060910);
-        g.fill(x - 1, y - 1, x + PANEL_W + 1, y + PANEL_H + 1, 0xFF9B5CFF);
-        g.fill(x, y, x + PANEL_W, y + PANEL_H, 0xF510121C);
-        g.fill(x + 1, y + 1, x + PANEL_W - 1, y + 3, 0xFFB77AFF);
-        g.fill(x + 14, y + 18, x + PANEL_W - 14, y + 19, 0x443F3652);
+        openProgress = Math.min(1.0F, openProgress + Math.max(0.035F, delta * 0.19F));
+        int dim = Math.min(0xB0, 0x38 + ModConfig.uiDimLevel * 0x18);
+        g.fill(0, 0, width, height, (dim << 24) | 0x00040A12);
 
-        int cardX = x + 14, cardW = PANEL_W - 28;
-        int highY = y + 30;
-        drawCard(g, cardX, highY, cardW, 46, inside(mouseX, mouseY, cardX, highY, cardW, 46));
-        g.fill(cardX + 12, highY + 10, cardX + 15, highY + 36, 0xFFB66CFF);
-        g.drawString(font, "ESP", cardX + 24, highY + 16, 0xFFF0E8F7, false);
-        drawPill(g, cardX + cardW - 62, highY + 13, ModConfig.highlighterEnabled ? "ON" : "OFF", ModConfig.highlighterEnabled);
+        int x = panelX();
+        int y = panelY();
+        g.fill(x - 1, y - 1, x + PANEL_W + 1, y + PANEL_H + 1, 0xFF7042A0);
+        g.fill(x, y, x + PANEL_W, y + PANEL_H, 0xF510111A);
+        g.fill(x, y, x + PANEL_W, y + 3, ACCENT);
+        g.fill(x, y + 3, x + 116, y + PANEL_H, 0xFF14131E);
+        g.fill(x + 115, y + 3, x + 116, y + PANEL_H, 0xFF30263D);
 
-        int settingsY = highY + 54;
-        drawCard(g, cardX, settingsY, cardW, 30, inside(mouseX, mouseY, cardX, settingsY, cardW, 30));
-        g.drawString(font, "ESP settings", cardX + 13, settingsY + 11, 0xFFE0D6EC, false);
-        g.drawString(font, "›", cardX + cardW - 20, settingsY + 8, 0xFFB66CFF, false);
+        drawBrand(g, x, y);
+        drawNavigation(g, x, y, mouseX, mouseY);
+        if (selectedTab == 0) drawModules(g, x, y, mouseX, mouseY);
+        else drawAppearance(g, x, y, mouseX, mouseY);
+        drawFooter(g, x, y, mouseX, mouseY);
+    }
 
-        int swingY = settingsY + 38;
-        drawCard(g, cardX, swingY, cardW, 46, inside(mouseX, mouseY, cardX, swingY, cardW, 46));
-        g.fill(cardX + 12, swingY + 10, cardX + 15, swingY + 36, 0xFF7EDBC4);
-        g.drawString(font, "Triggerbot", cardX + 24, swingY + 16, 0xFFF0E8F7, false);
-        drawPill(g, cardX + cardW - 62, swingY + 13, ModConfig.autoSwingEnabled ? "ON" : "OFF", ModConfig.autoSwingEnabled);
+    private void drawBrand(GuiGraphics g, int x, int y) {
+        g.fill(x + 16, y + 17, x + 43, y + 44, 0xFF342344);
+        g.fill(x + 20, y + 21, x + 39, y + 40, 0xFF9A5BD0);
+        g.drawCenteredString(font, "V", x + 29, y + 26, 0xFFFFFFFF);
+        g.drawString(font, "VEX", x + 51, y + 19, TEXT, false);
+        g.drawString(font, "UTILITY CLIENT", x + 51, y + 32, MUTED, false);
+        g.fill(x + 15, y + 57, x + 101, y + 58, 0xFF30283A);
+    }
 
-        int crystalY = swingY + 54;
-        drawCard(g, cardX, crystalY, cardW, 46, inside(mouseX, mouseY, cardX, crystalY, cardW, 46));
-        g.fill(cardX + 12, crystalY + 10, cardX + 15, crystalY + 36, 0xFF7C9BFF);
-        g.drawString(font, "Auto Crystal", cardX + 24, crystalY + 16, 0xFFF0E8F7, false);
-        drawPill(g, cardX + cardW - 62, crystalY + 13, ModConfig.autoCrystalEnabled ? "ON" : "OFF", ModConfig.autoCrystalEnabled);
+    private void drawNavigation(GuiGraphics g, int x, int y, int mx, int my) {
+        drawNavItem(g, x, y + 73, "MODULES", 0, mx, my);
+        drawNavItem(g, x, y + 108, "APPEARANCE", 1, mx, my);
+        g.drawString(font, "CLIENT", x + 17, y + 166, 0xFF71697D, false);
+        g.drawString(font, "Fabric 1.21.11", x + 17, y + 181, MUTED, false);
+        g.drawString(font, "VEX / BUILD", x + 17, y + PANEL_H - 25, 0xFF756C80, false);
+    }
 
-        int crystalSettingsY = crystalY + 54;
-        drawCard(g, cardX, crystalSettingsY, cardW, 30, inside(mouseX, mouseY, cardX, crystalSettingsY, cardW, 30));
-        g.drawString(font, "Auto Crystal settings", cardX + 13, crystalSettingsY + 11, 0xFFE0D6EC, false);
-        g.drawString(font, "›", cardX + cardW - 20, crystalSettingsY + 8, 0xFFB66CFF, false);
+    private void drawNavItem(GuiGraphics g, int x, int y, String label, int tab, int mx, int my) {
+        boolean active = selectedTab == tab;
+        boolean hover = inside(mx, my, x + 10, y, 96, 27);
+        if (active) {
+            g.fill(x + 10, y, x + 106, y + 27, 0xFF352544);
+            g.fill(x + 10, y + 5, x + 12, y + 22, ACCENT);
+        } else if (hover) {
+            g.fill(x + 10, y, x + 106, y + 27, 0xFF211E2A);
+        }
+        g.drawString(font, label, x + 22, y + 9, active ? TEXT : MUTED, false);
+    }
 
-        int closeY = y + PANEL_H - 35;
-        boolean closeHover = inside(mouseX, mouseY, x + PANEL_W - 90, closeY, 76, 24);
-        g.fill(x + PANEL_W - 90, closeY, x + PANEL_W - 14, closeY + 24, closeHover ? 0xFF493354 : 0xFF292332);
-        g.drawCenteredString(font, "CLOSE", x + PANEL_W - 52, closeY + 8, 0xFFE5D9F0);
+    private void drawModules(GuiGraphics g, int x, int y, int mx, int my) {
+        int left = x + 136;
+        g.drawString(font, "MODULES", left, y + 22, TEXT, false);
+        g.drawString(font, "Manage your visual tools", left, y + 37, MUTED, false);
+        drawStatus(g, x + PANEL_W - 104, y + 20, "CLIENT READY", true);
+
+        int cardY = y + 65;
+        drawCard(g, left, cardY, 304, 70, inside(mx, my, left, cardY, 304, 70));
+        g.fill(left + 14, cardY + 16, left + 17, cardY + 54, ACCENT);
+        g.drawString(font, "ESP", left + 28, cardY + 15, TEXT, false);
+        g.drawString(font, "Player outline renderer", left + 28, cardY + 31, MUTED, false);
+        g.drawString(font, "Highlights loaded player entities", left + 28, cardY + 47, 0xFFB7AFC1, false);
+        drawToggle(g, left + 242, cardY + 24, ModConfig.highlighterEnabled);
+
+        int settingsY = cardY + 80;
+        drawCard(g, left, settingsY, 304, 43, inside(mx, my, left, settingsY, 304, 43));
+        g.drawString(font, "ESP SETTINGS", left + 15, settingsY + 15, TEXT, false);
+        g.drawString(font, "›", left + 282, settingsY + 12, ACCENT, false);
+
+        int infoY = settingsY + 56;
+        drawCard(g, left, infoY, 304, 44, false);
+        g.drawString(font, "TIP", left + 14, infoY + 8, ACCENT, false);
+        g.drawString(font, "Right Alt opens this menu anytime.", left + 14, infoY + 23, MUTED, false);
+    }
+
+    private void drawAppearance(GuiGraphics g, int x, int y, int mx, int my) {
+        int left = x + 136;
+        g.drawString(font, "APPEARANCE", left, y + 22, TEXT, false);
+        g.drawString(font, "Tune the VEX interface", left, y + 37, MUTED, false);
+
+        int cardY = y + 65;
+        drawCard(g, left, cardY, 304, 94, false);
+        g.drawString(font, "BACKGROUND DIM", left + 15, cardY + 15, TEXT, false);
+        g.drawString(font, "Controls how dark the game looks behind the menu.", left + 15, cardY + 32, MUTED, false);
+        g.drawString(font, "LEVEL  " + ModConfig.uiDimLevel + " / 4", left + 15, cardY + 62, ACCENT, false);
+        drawStepButton(g, left + 237, cardY + 57, "-", inside(mx, my, left + 237, cardY + 57, 25, 24), ModConfig.uiDimLevel > 1);
+        drawStepButton(g, left + 267, cardY + 57, "+", inside(mx, my, left + 267, cardY + 57, 25, 24), ModConfig.uiDimLevel < 4);
+
+        int previewY = cardY + 105;
+        drawCard(g, left, previewY, 304, 67, false);
+        g.drawString(font, "VEX PURPLE", left + 15, previewY + 13, TEXT, false);
+        g.drawString(font, "Minimal dark surfaces with violet accents.", left + 15, previewY + 30, MUTED, false);
+        g.fill(left + 15, previewY + 48, left + 289, previewY + 51, 0xFF33283F);
+        g.fill(left + 15, previewY + 48, left + 94, previewY + 51, ACCENT);
+    }
+
+    private void drawFooter(GuiGraphics g, int x, int y, int mx, int my) {
+        int closeX = x + PANEL_W - 91;
+        int closeY = y + PANEL_H - 38;
+        boolean hover = inside(mx, my, closeX, closeY, 76, 24);
+        g.fill(closeX, closeY, closeX + 76, closeY + 24, hover ? 0xFF493354 : 0xFF292332);
+        g.drawCenteredString(font, "CLOSE", closeX + 38, closeY + 8, TEXT);
+        g.drawString(font, "VEX UTILITY  •  CLIENT MENU", x + 136, y + PANEL_H - 27, 0xFF777080, false);
     }
 
     private void drawCard(GuiGraphics g, int x, int y, int w, int h, boolean hover) {
-        g.fill(x, y, x + w, y + h, hover ? 0xFF282132 : 0xFF1D1B27);
+        g.fill(x, y, x + w, y + h, hover ? 0xFF292332 : 0xFF1D1B27);
         g.fill(x, y, x + w, y + 1, hover ? 0xFF9C69C9 : 0xFF393143);
         g.fill(x, y + h - 1, x + w, y + h, 0xFF302A38);
     }
-    private void drawPill(GuiGraphics g, int x, int y, String text, boolean enabled) {
-        g.fill(x, y, x + 48, y + 20, enabled ? 0xFF3B2850 : 0xFF302D36);
-        g.drawCenteredString(font, text, x + 24, y + 6, enabled ? 0xFFD8B5FF : 0xFF99919F);
+
+    private void drawToggle(GuiGraphics g, int x, int y, boolean enabled) {
+        g.fill(x, y, x + 48, y + 22, enabled ? 0xFF50316C : 0xFF302D38);
+        int knobX = enabled ? x + 29 : x + 4;
+        g.fill(knobX, y + 4, knobX + 15, y + 18, enabled ? 0xFFE6CCFF : 0xFF8C8493);
+        g.drawString(font, enabled ? "ON" : "OFF", x - 1, y + 28, enabled ? ACCENT : MUTED, false);
     }
+
+    private void drawStatus(GuiGraphics g, int x, int y, String label, boolean ready) {
+        g.fill(x, y, x + 88, y + 19, ready ? 0xFF20352F : 0xFF392B2B);
+        g.drawCenteredString(font, label, x + 44, y + 6, ready ? 0xFF9DE5C8 : 0xFFFFB0B0);
+    }
+
+    private void drawStepButton(GuiGraphics g, int x, int y, String label, boolean hover, boolean active) {
+        int color = !active ? 0xFF211F27 : hover ? 0xFF493354 : 0xFF302A38;
+        g.fill(x, y, x + 25, y + 24, color);
+        g.drawCenteredString(font, label, x + 12, y + 7, active ? TEXT : 0xFF696371);
+    }
+
     private boolean inside(double mx, double my, int x, int y, int w, int h) {
         return mx >= x && mx <= x + w && my >= y && my <= y + h;
     }
@@ -78,24 +158,43 @@ public final class VexUtilityScreen extends Screen {
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
         if (button != 0) return super.mouseClicked(mouseX, mouseY, button);
-        int x = (width - PANEL_W) / 2, y = (height - PANEL_H) / 2;
-        int cardX = x + 14, cardW = PANEL_W - 28;
-        int highY = y + 30;
-        int settingsY = highY + 54;
-        int swingY = settingsY + 38;
-        int crystalY = swingY + 54;
-        int crystalSettingsY = crystalY + 54;
-        if (inside(mouseX, mouseY, cardX, highY, cardW, 46)) { HighlighterModule.toggle(); return true; }
-        if (inside(mouseX, mouseY, cardX, settingsY, cardW, 30)) {
-            minecraft.setScreen(new HighlighterSettingsScreen(this)); return true;
+        int x = panelX();
+        int y = panelY();
+        if (inside(mouseX, mouseY, x + 10, y + 73, 96, 27)) { selectedTab = 0; return true; }
+        if (inside(mouseX, mouseY, x + 10, y + 108, 96, 27)) { selectedTab = 1; return true; }
+
+        int left = x + 136;
+        if (selectedTab == 0) {
+            int cardY = y + 65;
+            if (inside(mouseX, mouseY, left, cardY, 304, 70)) {
+                HighlighterModule.toggle();
+                return true;
+            }
+            if (inside(mouseX, mouseY, left, cardY + 80, 304, 43)) {
+                minecraft.setScreen(new HighlighterSettingsScreen(this));
+                return true;
+            }
+        } else {
+            int cardY = y + 65;
+            if (inside(mouseX, mouseY, left + 237, cardY + 57, 25, 24) && ModConfig.uiDimLevel > 1) {
+                ModConfig.uiDimLevel--;
+                ModConfig.save();
+                return true;
+            }
+            if (inside(mouseX, mouseY, left + 267, cardY + 57, 25, 24) && ModConfig.uiDimLevel < 4) {
+                ModConfig.uiDimLevel++;
+                ModConfig.save();
+                return true;
+            }
         }
-        if (inside(mouseX, mouseY, cardX, swingY, cardW, 46)) { AutoSwingModule.toggle(); return true; }
-        if (inside(mouseX, mouseY, cardX, crystalY, cardW, 46)) { AutoCrystalModule.toggle(); return true; }
-        if (inside(mouseX, mouseY, cardX, crystalSettingsY, cardW, 30)) {
-            minecraft.setScreen(new AutoCrystalSettingsScreen(this)); return true;
+
+        if (inside(mouseX, mouseY, x + PANEL_W - 91, y + PANEL_H - 38, 76, 24)) {
+            onClose();
+            return true;
         }
-        if (inside(mouseX, mouseY, x + PANEL_W - 90, y + PANEL_H - 35, 76, 24)) { onClose(); return true; }
         return super.mouseClicked(mouseX, mouseY, button);
     }
-    @Override public boolean isPauseScreen() { return false; }
+
+    @Override
+    public boolean isPauseScreen() { return false; }
 }
