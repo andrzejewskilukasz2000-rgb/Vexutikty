@@ -90,7 +90,7 @@ public final class VexUtilityScreen extends Screen {
         drawStatus(g, x + PANEL_W - 104, y + 20, "CLIENT READY", true);
 
         int cardY = y + 65;
-        drawCard(g, left, cardY, 350, 70, inside(mx, my, left, cardY, 304, 70));
+        drawCard(g, left, cardY, 350, 70, inside(mx, my, left, cardY, 350, 70));
         g.fill(left + 14, cardY + 16, left + 17, cardY + 54, ACCENT);
         g.drawString(font, "ESP", left + 28, cardY + 15, TEXT, false);
         g.drawString(font, "Player outline renderer", left + 28, cardY + 31, MUTED, false);
@@ -98,32 +98,32 @@ public final class VexUtilityScreen extends Screen {
         drawToggle(g, left + 286, cardY + 24, ModConfig.highlighterEnabled);
 
         int settingsY = cardY + 80;
-        drawCard(g, left, settingsY, 304, 43, inside(mx, my, left, settingsY, 304, 43));
+        drawCard(g, left, settingsY, 350, 43, inside(mx, my, left, settingsY, 350, 43));
         g.drawString(font, "ESP SETTINGS", left + 15, settingsY + 15, TEXT, false);
         g.drawString(font, "›", left + 282, settingsY + 12, ACCENT, false);
 
         int locatorY = settingsY + 54;
-        drawCard(g, left, locatorY, 304, 52, inside(mx, my, left, locatorY, 304, 52));
+        drawCard(g, left, locatorY, 350, 52, inside(mx, my, left, locatorY, 350, 52));
         g.drawString(font, "PLAYER LOCATOR", left + 14, locatorY + 9, TEXT, false);
         g.drawString(font, "Singleplayer only | direction line + distance", left + 14, locatorY + 27, MUTED, false);
-        drawToggle(g, left + 242, locatorY + 12, ModConfig.playerLocatorEnabled);
+        drawToggle(g, left + 286, locatorY + 12, ModConfig.playerLocatorEnabled);
     }
 
     private void drawAppearance(GuiGraphics g, int x, int y, int mx, int my) {
-        int left = x + 136;
+        int left = x + 150;
         g.drawString(font, "APPEARANCE", left, y + 22, TEXT, false);
         g.drawString(font, "Tune the VEX interface", left, y + 37, MUTED, false);
 
         int cardY = y + 65;
-        drawCard(g, left, cardY, 304, 94, false);
+        drawCard(g, left, cardY, 350, 94, false);
         g.drawString(font, "BACKGROUND DIM", left + 15, cardY + 15, TEXT, false);
         g.drawString(font, "Controls how dark the game looks behind the menu.", left + 15, cardY + 32, MUTED, false);
         g.drawString(font, "LEVEL  " + ModConfig.uiDimLevel + " / 4", left + 15, cardY + 62, ACCENT, false);
-        drawStepButton(g, left + 278, cardY + 57, "-", inside(mx, my, left + 237, cardY + 57, 25, 24), ModConfig.uiDimLevel > 1);
-        drawStepButton(g, left + 310, cardY + 57, "+", inside(mx, my, left + 267, cardY + 57, 25, 24), ModConfig.uiDimLevel < 4);
+        drawStepButton(g, left + 278, cardY + 57, "-", inside(mx, my, left + 278, cardY + 57, 25, 24), ModConfig.uiDimLevel > 1);
+        drawStepButton(g, left + 310, cardY + 57, "+", inside(mx, my, left + 310, cardY + 57, 25, 24), ModConfig.uiDimLevel < 4);
 
         int previewY = cardY + 105;
-        drawCard(g, left, previewY, 304, 67, false);
+        drawCard(g, left, previewY, 350, 67, false);
         g.drawString(font, "VEX PURPLE", left + 15, previewY + 13, TEXT, false);
         g.drawString(font, "Minimal dark surfaces with violet accents.", left + 15, previewY + 30, MUTED, false);
         g.fill(left + 15, previewY + 48, left + 335, previewY + 51, 0xFF33283F);
@@ -131,18 +131,18 @@ public final class VexUtilityScreen extends Screen {
     }
 
     private void drawSkySettings(GuiGraphics g, int x, int y, int mx, int my) {
-        int left = x + 136;
+        int left = x + 150;
         g.drawString(font, "SKY FX", left, y + 22, TEXT, false);
         g.drawString(font, "A little cosmic atmosphere, in every world", left, y + 37, MUTED, false);
 
         int cardY = y + 65;
-        drawCard(g, left, cardY, 304, 65, inside(mx, my, left, cardY, 304, 65));
+        drawCard(g, left, cardY, 350, 65, inside(mx, my, left, cardY, 350, 65));
         g.drawString(font, "STARFALL", left + 15, cardY + 14, TEXT, false);
         g.drawString(font, "Animated falling stars during gameplay", left + 15, cardY + 32, MUTED, false);
-        drawToggle(g, left + 242, cardY + 18, ModConfig.starfallEnabled);
+        drawToggle(g, left + 286, cardY + 18, ModConfig.starfallEnabled);
 
         int densityY = cardY + 76;
-        drawCard(g, left, densityY, 304, 88, false);
+        drawCard(g, left, densityY, 350, 88, false);
         g.drawString(font, "STAR DENSITY", left + 15, densityY + 14, TEXT, false);
         g.drawString(font, ModConfig.starfallDensity + " / 100", left + 15, densityY + 34, ACCENT, false);
         g.drawString(font, "LOW", left + 15, densityY + 61, MUTED, false);
@@ -150,27 +150,27 @@ public final class VexUtilityScreen extends Screen {
         g.fill(left + 48, densityY + 65, left + 246, densityY + 68, 0xFF40364B);
         int markerX = left + 48 + (int) (198 * (ModConfig.starfallDensity / 100.0));
         g.fill(left + 48, densityY + 64, markerX, densityY + 69, ACCENT);
-        drawStepButton(g, left + 205, densityY + 27, "-", inside(mx, my, left + 205, densityY + 27, 25, 24), ModConfig.starfallDensity > 0);
-        drawStepButton(g, left + 267, densityY + 27, "+", inside(mx, my, left + 267, densityY + 27, 25, 24), ModConfig.starfallDensity < 100);
+        drawStepButton(g, left + 250, densityY + 27, "-", inside(mx, my, left + 250, densityY + 27, 25, 24), ModConfig.starfallDensity > 0);
+        drawStepButton(g, left + 310, densityY + 27, "+", inside(mx, my, left + 310, densityY + 27, 25, 24), ModConfig.starfallDensity < 100);
 
         g.drawString(font, "Saved automatically", left + 15, y + 257, 0xFF777080, false);
     }
 
     private void drawCosmetics(GuiGraphics g, int x, int y, int mx, int my) {
-        int left = x + 136;
+        int left = x + 150;
         g.drawString(font, "COSMETICS", left, y + 22, TEXT, false);
         g.drawString(font, "Personal visual effects. Only you can see them.", left, y + 37, MUTED, false);
         String[] names = {"OFF", "VIOLET AURA", "MINT AURORA", "GOLDEN PIXELS"};
         String[] descriptions = {"All cosmetic particles disabled", "Soft violet sparkles around the screen edges", "Cool mint particles with a calm glow", "Warm golden pixel sparks"};
         int cardY = y + 65;
-        drawCard(g, left, cardY, 304, 102, inside(mx, my, left, cardY, 304, 102));
+        drawCard(g, left, cardY, 350, 102, inside(mx, my, left, cardY, 350, 102));
         g.drawString(font, "EQUIPPED EFFECT", left + 15, cardY + 14, MUTED, false);
         g.drawString(font, names[ModConfig.cosmeticStyle], left + 15, cardY + 35, TEXT, false);
         g.drawString(font, descriptions[ModConfig.cosmeticStyle], left + 15, cardY + 55, MUTED, false);
-        drawStepButton(g, left + 205, cardY + 70, "<", inside(mx, my, left + 205, cardY + 70, 25, 24), true);
-        drawStepButton(g, left + 267, cardY + 70, ">", inside(mx, my, left + 267, cardY + 70, 25, 24), true);
+        drawStepButton(g, left + 250, cardY + 70, "<", inside(mx, my, left + 250, cardY + 70, 25, 24), true);
+        drawStepButton(g, left + 310, cardY + 70, ">", inside(mx, my, left + 310, cardY + 70, 25, 24), true);
         int previewY = cardY + 113;
-        drawCard(g, left, previewY, 304, 58, false);
+        drawCard(g, left, previewY, 350, 58, false);
         g.drawString(font, "LIVE IN-GAME", left + 15, previewY + 12, TEXT, false);
         g.drawString(font, "Tiny animated particles, no gameplay impact.", left + 15, previewY + 30, MUTED, false);
         g.drawString(font, "Saved automatically", left + 15, y + 257, 0xFF777080, false);
@@ -182,7 +182,7 @@ public final class VexUtilityScreen extends Screen {
         boolean hover = inside(mx, my, closeX, closeY, 76, 24);
         g.fill(closeX, closeY, closeX + 76, closeY + 24, hover ? 0xFF493354 : 0xFF292332);
         g.drawCenteredString(font, "CLOSE", closeX + 38, closeY + 8, TEXT);
-        g.drawString(font, "VEX UTILITY  •  CLIENT MENU", x + 136, y + PANEL_H - 27, 0xFF777080, false);
+        g.drawString(font, "VEX UTILITY  •  CLIENT MENU", x + 150, y + PANEL_H - 27, 0xFF777080, false);
     }
 
     private void drawCard(GuiGraphics g, int x, int y, int w, int h, boolean hover) {
@@ -225,60 +225,60 @@ public final class VexUtilityScreen extends Screen {
         if (inside(mouseX, mouseY, x + 12, y + 150, 104, 29)) { selectedTab = 2; return true; }
         if (inside(mouseX, mouseY, x + 12, y + 187, 104, 29)) { selectedTab = 3; return true; }
 
-        int left = x + 136;
+        int left = x + 150;
         if (selectedTab == 0) {
             int cardY = y + 65;
-            if (inside(mouseX, mouseY, left, cardY, 304, 70)) {
+            if (inside(mouseX, mouseY, left, cardY, 350, 70)) {
                 HighlighterModule.toggle();
                 return true;
             }
-            if (inside(mouseX, mouseY, left, cardY + 80, 304, 43)) {
+            if (inside(mouseX, mouseY, left, cardY + 80, 350, 43)) {
                 minecraft.setScreen(new HighlighterSettingsScreen(this));
                 return true;
             }
             int locatorY = cardY + 80 + 54;
-            if (inside(mouseX, mouseY, left, locatorY, 304, 52)) {
+            if (inside(mouseX, mouseY, left, locatorY, 350, 52)) {
                 PlayerLocatorModule.toggle();
                 return true;
             }
         } else if (selectedTab == 1) {
             int cardY = y + 65;
-            if (inside(mouseX, mouseY, left + 237, cardY + 57, 25, 24) && ModConfig.uiDimLevel > 1) {
+            if (inside(mouseX, mouseY, left + 278, cardY + 57, 25, 24) && ModConfig.uiDimLevel > 1) {
                 ModConfig.uiDimLevel--;
                 ModConfig.save();
                 return true;
             }
-            if (inside(mouseX, mouseY, left + 267, cardY + 57, 25, 24) && ModConfig.uiDimLevel < 4) {
+            if (inside(mouseX, mouseY, left + 310, cardY + 57, 25, 24) && ModConfig.uiDimLevel < 4) {
                 ModConfig.uiDimLevel++;
                 ModConfig.save();
                 return true;
             }
         } else if (selectedTab == 2) {
             int cardY = y + 65;
-            if (inside(mouseX, mouseY, left, cardY, 304, 65)) {
+            if (inside(mouseX, mouseY, left, cardY, 350, 65)) {
                 ModConfig.starfallEnabled = !ModConfig.starfallEnabled;
                 ModConfig.save();
                 return true;
             }
             int densityY = cardY + 76;
-            if (inside(mouseX, mouseY, left + 205, densityY + 27, 25, 24) && ModConfig.starfallDensity > 0) {
+            if (inside(mouseX, mouseY, left + 250, densityY + 27, 25, 24) && ModConfig.starfallDensity > 0) {
                 ModConfig.starfallDensity = Math.max(0, ModConfig.starfallDensity - 5);
                 ModConfig.save();
                 return true;
             }
-            if (inside(mouseX, mouseY, left + 267, densityY + 27, 25, 24) && ModConfig.starfallDensity < 100) {
+            if (inside(mouseX, mouseY, left + 310, densityY + 27, 25, 24) && ModConfig.starfallDensity < 100) {
                 ModConfig.starfallDensity = Math.min(100, ModConfig.starfallDensity + 5);
                 ModConfig.save();
                 return true;
             }
         } else {
             int cardY = y + 65;
-            if (inside(mouseX, mouseY, left + 205, cardY + 70, 25, 24)) {
+            if (inside(mouseX, mouseY, left + 250, cardY + 70, 25, 24)) {
                 ModConfig.cosmeticStyle = (ModConfig.cosmeticStyle + 3) % 4;
                 ModConfig.save();
                 return true;
             }
-            if (inside(mouseX, mouseY, left + 267, cardY + 70, 25, 24)) {
+            if (inside(mouseX, mouseY, left + 310, cardY + 70, 25, 24)) {
                 ModConfig.cosmeticStyle = (ModConfig.cosmeticStyle + 1) % 4;
                 ModConfig.save();
                 return true;
