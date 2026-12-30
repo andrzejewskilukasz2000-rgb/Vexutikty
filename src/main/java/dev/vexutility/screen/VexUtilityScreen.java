@@ -4,6 +4,7 @@ import dev.vexutility.config.ModConfig;
 import dev.vexutility.module.HighlighterModule;
 import dev.vexutility.module.StarfallRenderer;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
@@ -186,8 +187,10 @@ public final class VexUtilityScreen extends Screen {
     }
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        if (button != 0) return super.mouseClicked(mouseX, mouseY, button);
+    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+        double mouseX = event.x();
+        double mouseY = event.y();
+        if (event.button() != 0) return super.mouseClicked(event, doubleClick);
         int x = panelX();
         int y = panelY();
         if (inside(mouseX, mouseY, x + 10, y + 73, 96, 27)) { selectedTab = 0; return true; }
@@ -241,7 +244,7 @@ public final class VexUtilityScreen extends Screen {
             onClose();
             return true;
         }
-        return super.mouseClicked(mouseX, mouseY, button);
+        return super.mouseClicked(event, doubleClick);
     }
 
     @Override
