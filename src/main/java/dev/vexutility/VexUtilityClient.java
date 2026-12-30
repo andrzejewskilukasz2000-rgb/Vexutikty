@@ -1,8 +1,6 @@
 package dev.vexutility;
 
 import dev.vexutility.config.ModConfig;
-import dev.vexutility.module.AutoSwingModule;
-import dev.vexutility.module.AutoCrystalModule;
 import dev.vexutility.module.HighlighterModule;
 import dev.vexutility.screen.VexUtilityScreen;
 import net.fabricmc.api.ClientModInitializer;
@@ -18,6 +16,14 @@ public final class VexUtilityClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         ModConfig.load();
+
+        // Disable legacy automated combat toggles from older config files.
+        if (ModConfig.autoSwingEnabled || ModConfig.autoCrystalEnabled) {
+            ModConfig.autoSwingEnabled = false;
+            ModConfig.autoCrystalEnabled = false;
+            ModConfig.save();
+        }
+
         HighlighterModule.initialize();
         openMenuKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
                 "key.vexutility.open_menu", GLFW.GLFW_KEY_RIGHT_ALT, KeyMapping.Category.MISC
@@ -27,8 +33,6 @@ public final class VexUtilityClient implements ClientModInitializer {
                 if (client.screen == null) client.setScreen(new VexUtilityScreen());
             }
             HighlighterModule.tick(client);
-            AutoSwingModule.tick(client);
-            AutoCrystalModule.tick(client);
         });
     }
 }
