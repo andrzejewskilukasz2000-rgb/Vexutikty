@@ -54,7 +54,6 @@ null ) }
                 && client.level != null
                 && client.player != 
 null;
-
 }
     private static void renderLines() {
         Minecraft client = Minecraft.getInstance();
