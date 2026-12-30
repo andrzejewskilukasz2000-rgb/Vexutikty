@@ -5,7 +5,6 @@ import dev.vexutility.config.ModConfig;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents;
 import net.minecraft.client.Minecraft;
-import net.minecraft.gizmos.GizmoStyle;
 import net.minecraft.gizmos.Gizmos;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
@@ -49,12 +48,12 @@ public final class PlayerLocatorModule {
     private static void renderLines() {
         Minecraft client = Minecraft.getInstance();
         if (!active(client)) return;
-        GizmoStyle style = GizmoStyle.stroke(COLOR, 1.5F);
+        float lineWidth = 1.5F;
         Vec3 start = client.player.getEyePosition();
         for (Player target : TARGETS) {
             if (target.isAlive() && target.level() == client.level) {
                 Vec3 end = target.getBoundingBox().getCenter();
-                Gizmos.line(start, end, style);
+                Gizmos.line(start, end, COLOR, lineWidth);
             }
         }
     }
