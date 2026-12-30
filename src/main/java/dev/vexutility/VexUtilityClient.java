@@ -2,6 +2,7 @@ package dev.vexutility;
 
 import dev.vexutility.config.ModConfig;
 import dev.vexutility.module.HighlighterModule;
+import dev.vexutility.module.StarfallRenderer;
 import dev.vexutility.screen.VexUtilityScreen;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -25,6 +26,7 @@ public final class VexUtilityClient implements ClientModInitializer {
         }
 
         HighlighterModule.initialize();
+        StarfallRenderer.initialize();
         openMenuKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
                 "key.vexutility.open_menu", GLFW.GLFW_KEY_RIGHT_ALT, KeyMapping.Category.MISC
         ));
