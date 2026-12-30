@@ -27,6 +27,13 @@ public final class AutoCrystalModule {
     }
 
     public static void tick(Minecraft client) {
+        if (ModConfig.autoCrystalEnabled && client.player != null && client.level != null
+                && !client.hasSingleplayerServer()) {
+            ModConfig.autoCrystalEnabled = false;
+            rateAccumulator = 0.0D;
+            ModConfig.save();
+            return;
+        }
         if (!ModConfig.autoCrystalEnabled || client.player == null || client.level == null
                 || client.screen != null || !client.hasSingleplayerServer()
                 || !client.options.keyUse.isDown()
