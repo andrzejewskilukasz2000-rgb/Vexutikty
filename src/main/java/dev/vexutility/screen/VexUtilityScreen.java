@@ -2,6 +2,7 @@ package dev.vexutility.screen;
 
 import dev.vexutility.config.ModConfig;
 import dev.vexutility.module.HighlighterModule;
+import dev.vexutility.module.StarfallRenderer;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
@@ -27,6 +28,7 @@ public final class VexUtilityScreen extends Screen {
         openProgress = Math.min(1.0F, openProgress + Math.max(0.035F, delta * 0.19F));
         int dim = Math.min(0xB0, 0x38 + ModConfig.uiDimLevel * 0x18);
         g.fill(0, 0, width, height, (dim << 24) | 0x00040A12);
+        StarfallRenderer.renderMenuStars(g, width, height);
 
         int x = panelX();
         int y = panelY();
@@ -39,7 +41,8 @@ public final class VexUtilityScreen extends Screen {
         drawBrand(g, x, y);
         drawNavigation(g, x, y, mouseX, mouseY);
         if (selectedTab == 0) drawModules(g, x, y, mouseX, mouseY);
-        else drawAppearance(g, x, y, mouseX, mouseY);
+        else if (selectedTab == 1) drawAppearance(g, x, y, mouseX, mouseY);
+        else drawSkySettings(g, x, y, mouseX, mouseY);
         drawFooter(g, x, y, mouseX, mouseY);
     }
 
@@ -55,8 +58,9 @@ public final class VexUtilityScreen extends Screen {
     private void drawNavigation(GuiGraphics g, int x, int y, int mx, int my) {
         drawNavItem(g, x, y + 73, "MODULES", 0, mx, my);
         drawNavItem(g, x, y + 108, "APPEARANCE", 1, mx, my);
-        g.drawString(font, "CLIENT", x + 17, y + 166, 0xFF71697D, false);
-        g.drawString(font, "Fabric 1.21.11", x + 17, y + 181, MUTED, false);
+        drawNavItem(g, x, y + 143, "SKY FX", 2, mx, my);
+        g.drawString(font, "CLIENT", x + 17, y + 190, 0xFF71697D, false);
+        g.drawString(font, "Fabric 1.21.11", x + 17, y + 205, MUTED, false);
         g.drawString(font, "VEX / BUILD", x + 17, y + PANEL_H - 25, 0xFF756C80, false);
     }
 
@@ -118,6 +122,32 @@ public final class VexUtilityScreen extends Screen {
         g.fill(left + 15, previewY + 48, left + 94, previewY + 51, ACCENT);
     }
 
+    private void drawSkySettings(GuiGraphics g, int x, int y, int mx, int my) {
+        int left = x + 136;
+        g.drawString(font, "SKY FX", left, y + 22, TEXT, false);
+        g.drawString(font, "A little cosmic atmosphere, in every world", left, y + 37, MUTED, false);
+
+        int cardY = y + 65;
+        drawCard(g, left, cardY, 304, 65, inside(mx, my, left, cardY, 304, 65));
+        g.drawString(font, "STARFALL", left + 15, cardY + 14, TEXT, false);
+        g.drawString(font, "Animated falling stars during gameplay", left + 15, cardY + 32, MUTED, false);
+        drawToggle(g, left + 242, cardY + 18, ModConfig.starfallEnabled);
+
+        int densityY = cardY + 76;
+        drawCard(g, left, densityY, 304, 88, false);
+        g.drawString(font, "STAR DENSITY", left + 15, densityY + 14, TEXT, false);
+        g.drawString(font, ModConfig.starfallDensity + " / 100", left + 15, densityY + 34, ACCENT, false);
+        g.drawString(font, "LOW", left + 15, densityY + 61, MUTED, false);
+        g.drawString(font, "HIGH", left + 253, densityY + 61, MUTED, false);
+        g.fill(left + 48, densityY + 65, left + 246, densityY + 68, 0xFF40364B);
+        int markerX = left + 48 + (int) (198 * (ModConfig.starfallDensity / 100.0));
+        g.fill(left + 48, densityY + 64, markerX, densityY + 69, ACCENT);
+        drawStepButton(g, left + 205, densityY + 27, "-", inside(mx, my, left + 205, densityY + 27, 25, 24), ModConfig.starfallDensity > 0);
+        drawStepButton(g, left + 267, densityY + 27, "+", inside(mx, my, left + 267, densityY + 27, 25, 24), ModConfig.starfallDensity < 100);
+
+        g.drawString(font, "Saved automatically", left + 15, y + 257, 0xFF777080, false);
+    }
+
     private void drawFooter(GuiGraphics g, int x, int y, int mx, int my) {
         int closeX = x + PANEL_W - 91;
         int closeY = y + PANEL_H - 38;
@@ -162,6 +192,7 @@ public final class VexUtilityScreen extends Screen {
         int y = panelY();
         if (inside(mouseX, mouseY, x + 10, y + 73, 96, 27)) { selectedTab = 0; return true; }
         if (inside(mouseX, mouseY, x + 10, y + 108, 96, 27)) { selectedTab = 1; return true; }
+        if (inside(mouseX, mouseY, x + 10, y + 143, 96, 27)) { selectedTab = 2; return true; }
 
         int left = x + 136;
         if (selectedTab == 0) {
@@ -174,7 +205,7 @@ public final class VexUtilityScreen extends Screen {
                 minecraft.setScreen(new HighlighterSettingsScreen(this));
                 return true;
             }
-        } else {
+        } else if (selectedTab == 1) {
             int cardY = y + 65;
             if (inside(mouseX, mouseY, left + 237, cardY + 57, 25, 24) && ModConfig.uiDimLevel > 1) {
                 ModConfig.uiDimLevel--;
@@ -183,6 +214,24 @@ public final class VexUtilityScreen extends Screen {
             }
             if (inside(mouseX, mouseY, left + 267, cardY + 57, 25, 24) && ModConfig.uiDimLevel < 4) {
                 ModConfig.uiDimLevel++;
+                ModConfig.save();
+                return true;
+            }
+        } else {
+            int cardY = y + 65;
+            if (inside(mouseX, mouseY, left, cardY, 304, 65)) {
+                ModConfig.starfallEnabled = !ModConfig.starfallEnabled;
+                ModConfig.save();
+                return true;
+            }
+            int densityY = cardY + 76;
+            if (inside(mouseX, mouseY, left + 205, densityY + 27, 25, 24) && ModConfig.starfallDensity > 0) {
+                ModConfig.starfallDensity = Math.max(0, ModConfig.starfallDensity - 5);
+                ModConfig.save();
+                return true;
+            }
+            if (inside(mouseX, mouseY, left + 267, densityY + 27, 25, 24) && ModConfig.starfallDensity < 100) {
+                ModConfig.starfallDensity = Math.min(100, ModConfig.starfallDensity + 5);
                 ModConfig.save();
                 return true;
             }
