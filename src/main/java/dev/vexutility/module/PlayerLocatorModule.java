@@ -38,7 +38,6 @@ public final class PlayerLocatorModule {
         if (!ModConfig.playerLocatorEnabled
                 || client.level == null
                 || client.player == null
-                || !client.hasSingleplayerServer()) {
             return;
         }
 
@@ -53,7 +52,6 @@ public final class PlayerLocatorModule {
         return ModConfig.playerLocatorEnabled
                 && client.level != null
                 && client.player != null
-                && client.hasSingleplayerServer();
     }
 
     private static void renderLines() {
