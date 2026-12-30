@@ -53,9 +53,9 @@ null ) }
         return ModConfig.playerLocatorEnabled
                 && client.level != null
                 && client.player != 
-null;        
-    }
+null;
 
+}
     private static void renderLines() {
         Minecraft client = Minecraft.getInstance();
         if (!active(client)) {
