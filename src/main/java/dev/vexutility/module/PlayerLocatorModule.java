@@ -31,7 +31,6 @@ public final class PlayerLocatorModule {
     public static void tick(Minecraft client) {
         TARGETS.clear();
         if (!ModConfig.playerLocatorEnabled || client.level == null || client.player == null
-                || !client.hasSingleplayerServer()) return;
 
         for (Entity entity : client.level.entitiesForRendering()) {
             if (entity instanceof Player player && player != client.player && player.isAlive()) {
@@ -42,7 +41,6 @@ public final class PlayerLocatorModule {
 
     private static boolean active(Minecraft client) {
         return ModConfig.playerLocatorEnabled && client.level != null && client.player != null
-                && client.hasSingleplayerServer();
     }
 
     private static void renderLines() {
