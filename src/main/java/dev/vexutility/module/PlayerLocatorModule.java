@@ -37,7 +37,8 @@ public final class PlayerLocatorModule {
         // This is the singleplayer gate: no local integrated server means no locator.
         if (!ModConfig.playerLocatorEnabled
                 || client.level == null
-                || client.player == null
+                || client.player ==
+null ) }
             return;
         }
 
@@ -51,7 +52,8 @@ public final class PlayerLocatorModule {
     private static boolean active(Minecraft client) {
         return ModConfig.playerLocatorEnabled
                 && client.level != null
-                && client.player != null
+                && client.player != 
+null;        
     }
 
     private static void renderLines() {
