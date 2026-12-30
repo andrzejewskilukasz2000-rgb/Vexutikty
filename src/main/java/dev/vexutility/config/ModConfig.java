@@ -16,6 +16,7 @@ public final class ModConfig {
     public static boolean autoSwingEnabled = false;
     public static boolean autoCrystalEnabled = false;
     public static int autoCrystalRate = 10;
+    public static int uiDimLevel = 2;
 
     private ModConfig() {}
 
@@ -30,6 +31,7 @@ public final class ModConfig {
                 autoSwingEnabled = data.autoSwingEnabled;
                 autoCrystalEnabled = data.autoCrystalEnabled;
                 autoCrystalRate = Math.max(1, Math.min(20, data.autoCrystalRate));
+                uiDimLevel = data.uiDimLevel == 0 ? 2 : Math.max(1, Math.min(4, data.uiDimLevel));
             }
         } catch (Exception exception) {
             System.err.println("[VEX Utility] Could not load config: " + exception.getMessage());
@@ -46,6 +48,7 @@ public final class ModConfig {
             data.autoSwingEnabled = autoSwingEnabled;
             data.autoCrystalEnabled = autoCrystalEnabled;
             data.autoCrystalRate = autoCrystalRate;
+            data.uiDimLevel = uiDimLevel;
             Files.writeString(FILE, GSON.toJson(data));
         } catch (IOException exception) {
             System.err.println("[VEX Utility] Could not save config: " + exception.getMessage());
@@ -59,5 +62,6 @@ public final class ModConfig {
         boolean autoSwingEnabled = false;
         boolean autoCrystalEnabled = false;
         int autoCrystalRate = 10;
+        int uiDimLevel = 2;
     }
 }
