@@ -2,6 +2,7 @@ package dev.vexutility;
 
 import dev.vexutility.config.ModConfig;
 import dev.vexutility.module.AutoSwingModule;
+import dev.vexutility.module.AutoCrystalModule;
 import dev.vexutility.module.HighlighterModule;
 import dev.vexutility.screen.VexUtilityScreen;
 import net.fabricmc.api.ClientModInitializer;
@@ -27,6 +28,7 @@ public final class VexUtilityClient implements ClientModInitializer {
             }
             HighlighterModule.tick(client);
             AutoSwingModule.tick(client);
+            AutoCrystalModule.tick(client);
         });
     }
 }
