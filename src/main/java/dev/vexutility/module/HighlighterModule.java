@@ -1,17 +1,13 @@
 package dev.vexutility.module;
 
-import com.mojang.blaze3d.vertex.PoseStack;
 import dev.vexutility.config.ModConfig;
-import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderContext;
 import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.LevelRenderer;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.gizmos.GizmoStyle;
+import net.minecraft.gizmos.Gizmos;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -23,16 +19,18 @@ public final class HighlighterModule {
     private HighlighterModule() {}
 
     public static void initialize() {
-        WorldRenderEvents.AFTER_ENTITIES.register(HighlighterModule::render);
+        // 1.21.11 uses the new extraction-based gizmo renderer.
+        WorldRenderEvents.END_EXTRACTION.register(context -> submitOutlines());
     }
 
     public static void tick(Minecraft client) {
         if (!ModConfig.highlighterEnabled || client.level == null || client.player == null) {
             VISIBLE_PLAYERS.clear();
+            refreshCounter = 0;
             return;
         }
 
-        // Refresh the snapshot a few times per second instead of scanning every frame.
+        // Rebuild the entity snapshot every four ticks, not on every frame.
         if (++refreshCounter % 4 != 0) return;
 
         VISIBLE_PLAYERS.clear();
@@ -43,36 +41,25 @@ public final class HighlighterModule {
         }
     }
 
-    private static void render(WorldRenderContext context) {
+    private static void submitOutlines() {
         Minecraft client = Minecraft.getInstance();
-        if (!ModConfig.highlighterEnabled || client.level == null || client.player == null || VISIBLE_PLAYERS.isEmpty()) {
+        if (!ModConfig.highlighterEnabled || client.level == null || client.player == null) {
             return;
         }
 
-        int color = ModConfig.highlighterColor;
-        float red = ((color >> 16) & 0xFF) / 255.0F;
-        float green = ((color >> 8) & 0xFF) / 255.0F;
-        float blue = (color & 0xFF) / 255.0F;
-
-        Vec3 camera = client.gameRenderer.getMainCamera().getPosition();
-        PoseStack matrices = context.matrices();
-        MultiBufferSource buffers = context.consumers();
-
-        matrices.pushPose();
-        matrices.translate(-camera.x, -camera.y, -camera.z);
-        var lines = buffers.getBuffer(RenderType.lines());
+        int argb = 0xFF000000 | (ModConfig.highlighterColor & 0xFFFFFF);
+        GizmoStyle style = GizmoStyle.stroke(argb, ModConfig.outlineWidth);
 
         for (Player player : VISIBLE_PLAYERS) {
-            if (!player.isAlive() || player.level() != client.level) continue;
-            AABB box = player.getBoundingBox().inflate(0.035);
-            LevelRenderer.renderLineBox(matrices, lines, box, red, green, blue, 1.0F);
+            if (player.isAlive() && player.level() == client.level) {
+                Gizmos.cuboid(player.getBoundingBox().inflate(0.035), style);
+            }
         }
-
-        matrices.popPose();
     }
 
     public static void toggle() {
         ModConfig.highlighterEnabled = !ModConfig.highlighterEnabled;
+        if (!ModConfig.highlighterEnabled) VISIBLE_PLAYERS.clear();
         ModConfig.save();
     }
 
