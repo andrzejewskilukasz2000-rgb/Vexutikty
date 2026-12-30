@@ -1,6 +1,7 @@
 package dev.vexutility.screen;
 
 import dev.vexutility.config.ModConfig;
+import dev.vexutility.module.AutoCrystalModule;
 import dev.vexutility.module.AutoSwingModule;
 import dev.vexutility.module.HighlighterModule;
 import net.minecraft.client.gui.GuiGraphics;
@@ -10,9 +11,9 @@ import net.minecraft.network.chat.Component;
 public final class VexUtilityScreen extends Screen {
     private float openProgress;
     private static final int PANEL_W = 310;
-    private static final int PANEL_H = 280;
+    private static final int PANEL_H = 330;
 
-    public VexUtilityScreen() { super(Component.literal("VEX UTILITY")); }
+    public VexUtilityScreen() { super(Component.literal("VEX Utility")); }
 
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float delta) {
@@ -24,35 +25,41 @@ public final class VexUtilityScreen extends Screen {
         g.fill(x - 1, y - 1, x + PANEL_W + 1, y + PANEL_H + 1, 0xFF9B5CFF);
         g.fill(x, y, x + PANEL_W, y + PANEL_H, 0xF510121C);
         g.fill(x + 1, y + 1, x + PANEL_W - 1, y + 3, 0xFFB77AFF);
-        g.fill(x + 14, y + 48, x + PANEL_W - 14, y + 49, 0x443F3652);
-        g.drawString(font, "VEX", x + 18, y + 16, 0xFFF2E8FF, false);
-        g.drawString(font, "UTILITY CLIENT", x + 48, y + 17, 0xFFBCA4D7, false);
-        g.drawString(font, "CLIENT MODULES", x + 18, y + 38, 0xFF8F829F, false);
+        g.fill(x + 14, y + 18, x + PANEL_W - 14, y + 19, 0x443F3652);
 
-        int cardX = x + 14, cardW = PANEL_W - 28, cardY = y + 60;
-        drawCard(g, cardX, cardY, cardW, 54, inside(mouseX, mouseY, cardX, cardY, cardW, 54));
-        g.fill(cardX + 12, cardY + 13, cardX + 15, cardY + 41, 0xFFB66CFF);
-        g.drawString(font, "Highlighter", cardX + 24, cardY + 12, 0xFFF0E8F7, false);
-        g.drawString(font, "Outline loaded player entities", cardX + 24, cardY + 28, 0xFF968CA3, false);
-        drawPill(g, cardX + cardW - 62, cardY + 17, ModConfig.highlighterEnabled ? "ON" : "OFF", ModConfig.highlighterEnabled);
+        int cardX = x + 14, cardW = PANEL_W - 28;
+        int highY = y + 30;
+        drawCard(g, cardX, highY, cardW, 46, inside(mouseX, mouseY, cardX, highY, cardW, 46));
+        g.fill(cardX + 12, highY + 10, cardX + 15, highY + 36, 0xFFB66CFF);
+        g.drawString(font, "ESP", cardX + 24, highY + 16, 0xFFF0E8F7, false);
+        drawPill(g, cardX + cardW - 62, highY + 13, ModConfig.highlighterEnabled ? "ON" : "OFF", ModConfig.highlighterEnabled);
 
-        int settingsY = cardY + 64;
-        drawCard(g, cardX, settingsY, cardW, 38, inside(mouseX, mouseY, cardX, settingsY, cardW, 38));
-        g.drawString(font, "Highlighter settings", cardX + 13, settingsY + 14, 0xFFE0D6EC, false);
-        g.drawString(font, "›", cardX + cardW - 20, settingsY + 12, 0xFFB66CFF, false);
+        int settingsY = highY + 54;
+        drawCard(g, cardX, settingsY, cardW, 30, inside(mouseX, mouseY, cardX, settingsY, cardW, 30));
+        g.drawString(font, "ESP settings", cardX + 13, settingsY + 11, 0xFFE0D6EC, false);
+        g.drawString(font, "›", cardX + cardW - 20, settingsY + 8, 0xFFB66CFF, false);
 
-        int autoY = cardY + 110;
-        drawCard(g, cardX, autoY, cardW, 54, inside(mouseX, mouseY, cardX, autoY, cardW, 54));
-        g.fill(cardX + 12, autoY + 13, cardX + 15, autoY + 41, 0xFF7EDBC4);
-        g.drawString(font, "Auto Swing", cardX + 24, autoY + 12, 0xFFF0E8F7, false);
-        g.drawString(font, "Singleplayer only · 90% charge · 3 blocks", cardX + 24, autoY + 28, 0xFF968CA3, false);
-        drawPill(g, cardX + cardW - 62, autoY + 17, ModConfig.autoSwingEnabled ? "ON" : "OFF", ModConfig.autoSwingEnabled);
+        int swingY = settingsY + 38;
+        drawCard(g, cardX, swingY, cardW, 46, inside(mouseX, mouseY, cardX, swingY, cardW, 46));
+        g.fill(cardX + 12, swingY + 10, cardX + 15, swingY + 36, 0xFF7EDBC4);
+        g.drawString(font, "Triggerbot", cardX + 24, swingY + 16, 0xFFF0E8F7, false);
+        drawPill(g, cardX + cardW - 62, swingY + 13, ModConfig.autoSwingEnabled ? "ON" : "OFF", ModConfig.autoSwingEnabled);
+
+        int crystalY = swingY + 54;
+        drawCard(g, cardX, crystalY, cardW, 46, inside(mouseX, mouseY, cardX, crystalY, cardW, 46));
+        g.fill(cardX + 12, crystalY + 10, cardX + 15, crystalY + 36, 0xFF7C9BFF);
+        g.drawString(font, "Auto Crystal", cardX + 24, crystalY + 16, 0xFFF0E8F7, false);
+        drawPill(g, cardX + cardW - 62, crystalY + 13, ModConfig.autoCrystalEnabled ? "ON" : "OFF", ModConfig.autoCrystalEnabled);
+
+        int crystalSettingsY = crystalY + 54;
+        drawCard(g, cardX, crystalSettingsY, cardW, 30, inside(mouseX, mouseY, cardX, crystalSettingsY, cardW, 30));
+        g.drawString(font, "Auto Crystal settings", cardX + 13, crystalSettingsY + 11, 0xFFE0D6EC, false);
+        g.drawString(font, "›", cardX + cardW - 20, crystalSettingsY + 8, 0xFFB66CFF, false);
 
         int closeY = y + PANEL_H - 35;
         boolean closeHover = inside(mouseX, mouseY, x + PANEL_W - 90, closeY, 76, 24);
         g.fill(x + PANEL_W - 90, closeY, x + PANEL_W - 14, closeY + 24, closeHover ? 0xFF493354 : 0xFF292332);
         g.drawCenteredString(font, "CLOSE", x + PANEL_W - 52, closeY + 8, 0xFFE5D9F0);
-        g.drawString(font, "RIGHT ALT  ·  MENU", x + 17, y + PANEL_H - 25, 0xFF756A82, false);
     }
 
     private void drawCard(GuiGraphics g, int x, int y, int w, int h, boolean hover) {
@@ -73,11 +80,20 @@ public final class VexUtilityScreen extends Screen {
         if (button != 0) return super.mouseClicked(mouseX, mouseY, button);
         int x = (width - PANEL_W) / 2, y = (height - PANEL_H) / 2;
         int cardX = x + 14, cardW = PANEL_W - 28;
-        if (inside(mouseX, mouseY, cardX, y + 60, cardW, 54)) { HighlighterModule.toggle(); return true; }
-        if (inside(mouseX, mouseY, cardX, y + 124, cardW, 38)) {
+        int highY = y + 30;
+        int settingsY = highY + 54;
+        int swingY = settingsY + 38;
+        int crystalY = swingY + 54;
+        int crystalSettingsY = crystalY + 54;
+        if (inside(mouseX, mouseY, cardX, highY, cardW, 46)) { HighlighterModule.toggle(); return true; }
+        if (inside(mouseX, mouseY, cardX, settingsY, cardW, 30)) {
             minecraft.setScreen(new HighlighterSettingsScreen(this)); return true;
         }
-        if (inside(mouseX, mouseY, cardX, y + 170, cardW, 54)) { AutoSwingModule.toggle(); return true; }
+        if (inside(mouseX, mouseY, cardX, swingY, cardW, 46)) { AutoSwingModule.toggle(); return true; }
+        if (inside(mouseX, mouseY, cardX, crystalY, cardW, 46)) { AutoCrystalModule.toggle(); return true; }
+        if (inside(mouseX, mouseY, cardX, crystalSettingsY, cardW, 30)) {
+            minecraft.setScreen(new AutoCrystalSettingsScreen(this)); return true;
+        }
         if (inside(mouseX, mouseY, x + PANEL_W - 90, y + PANEL_H - 35, 76, 24)) { onClose(); return true; }
         return super.mouseClicked(mouseX, mouseY, button);
     }
