@@ -3,6 +3,8 @@ package dev.vexutility.module;
 import dev.vexutility.config.ModConfig;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.EntityHitResult;
 
 /** Runs only in an integrated singleplayer world and uses vanilla's local attack routine. */
@@ -20,8 +22,10 @@ public final class AutoSwingModule {
         if (!ModConfig.autoSwingEnabled || client.player == null || client.level == null
                 || client.screen != null || !client.hasSingleplayerServer()) return;
         if (!(client.hitResult instanceof EntityHitResult entityHit)) return;
-        if (!(entityHit.getEntity() instanceof LivingEntity target) || target == client.player
-                || !target.isAlive() || client.player.distanceToSqr(target) > MAX_RANGE * MAX_RANGE) return;
+        if (!(entityHit.getEntity() instanceof LivingEntity target)
+                || (!(target instanceof Player) && !(target instanceof Villager))
+                || target == client.player || !target.isAlive()
+                || client.player.distanceToSqr(target) > MAX_RANGE * MAX_RANGE) return;
         if (client.player.getAttackStrengthScale(0.0F) >= REQUIRED_CHARGE) {
             client.startAttack();
         }
