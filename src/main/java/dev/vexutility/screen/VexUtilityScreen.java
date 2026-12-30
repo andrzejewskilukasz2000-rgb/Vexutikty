@@ -2,6 +2,7 @@ package dev.vexutility.screen;
 
 import dev.vexutility.config.ModConfig;
 import dev.vexutility.module.HighlighterModule;
+import dev.vexutility.module.PlayerLocatorModule;
 import dev.vexutility.module.StarfallRenderer;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -98,10 +99,11 @@ public final class VexUtilityScreen extends Screen {
         g.drawString(font, "ESP SETTINGS", left + 15, settingsY + 15, TEXT, false);
         g.drawString(font, "›", left + 282, settingsY + 12, ACCENT, false);
 
-        int infoY = settingsY + 56;
-        drawCard(g, left, infoY, 304, 44, false);
-        g.drawString(font, "TIP", left + 14, infoY + 8, ACCENT, false);
-        g.drawString(font, "Right Alt opens this menu anytime.", left + 14, infoY + 23, MUTED, false);
+        int locatorY = settingsY + 54;
+        drawCard(g, left, locatorY, 304, 52, inside(mx, my, left, locatorY, 304, 52));
+        g.drawString(font, "PLAYER LOCATOR", left + 14, locatorY + 9, TEXT, false);
+        g.drawString(font, "Singleplayer only | direction line + distance", left + 14, locatorY + 27, MUTED, false);
+        drawToggle(g, left + 242, locatorY + 12, ModConfig.playerLocatorEnabled);
     }
 
     private void drawAppearance(GuiGraphics g, int x, int y, int mx, int my) {
@@ -229,6 +231,11 @@ public final class VexUtilityScreen extends Screen {
             }
             if (inside(mouseX, mouseY, left, cardY + 80, 304, 43)) {
                 minecraft.setScreen(new HighlighterSettingsScreen(this));
+                return true;
+            }
+            int locatorY = cardY + 80 + 54;
+            if (inside(mouseX, mouseY, left, locatorY, 304, 52)) {
+                PlayerLocatorModule.toggle();
                 return true;
             }
         } else if (selectedTab == 1) {
