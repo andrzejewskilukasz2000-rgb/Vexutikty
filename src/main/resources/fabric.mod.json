@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "vexutility",
+  "version": "${version}",
+  "name": "Vex Utility",
+  "description": "A clean client-side utility and quality-of-life mod for Minecraft 1.21.11.",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.vexutility.VexUtilityClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": ">=0.141.1"
+  }
+}
