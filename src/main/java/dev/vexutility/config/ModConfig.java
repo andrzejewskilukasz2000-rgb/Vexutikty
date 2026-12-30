@@ -14,6 +14,8 @@ public final class ModConfig {
     public static int highlighterColor = 0xB66CFF;
     public static float outlineWidth = 2.0F;
     public static boolean autoSwingEnabled = false;
+    public static boolean autoCrystalEnabled = false;
+    public static int autoCrystalRate = 10;
 
     private ModConfig() {}
 
@@ -26,6 +28,8 @@ public final class ModConfig {
                 highlighterColor = data.highlighterColor & 0xFFFFFF;
                 outlineWidth = Math.max(1.0F, Math.min(4.0F, data.outlineWidth));
                 autoSwingEnabled = data.autoSwingEnabled;
+                autoCrystalEnabled = data.autoCrystalEnabled;
+                autoCrystalRate = Math.max(1, Math.min(20, data.autoCrystalRate));
             }
         } catch (Exception exception) {
             System.err.println("[VEX Utility] Could not load config: " + exception.getMessage());
@@ -40,6 +44,8 @@ public final class ModConfig {
             data.highlighterColor = highlighterColor;
             data.outlineWidth = outlineWidth;
             data.autoSwingEnabled = autoSwingEnabled;
+            data.autoCrystalEnabled = autoCrystalEnabled;
+            data.autoCrystalRate = autoCrystalRate;
             Files.writeString(FILE, GSON.toJson(data));
         } catch (IOException exception) {
             System.err.println("[VEX Utility] Could not save config: " + exception.getMessage());
@@ -51,5 +57,7 @@ public final class ModConfig {
         int highlighterColor = 0xB66CFF;
         float outlineWidth = 2.0F;
         boolean autoSwingEnabled = false;
+        boolean autoCrystalEnabled = false;
+        int autoCrystalRate = 10;
     }
 }
