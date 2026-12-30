@@ -19,6 +19,8 @@ public final class ModConfig {
     public static int uiDimLevel = 2;
     public static boolean starfallEnabled = true;
     public static int starfallDensity = 35;
+        int cosmeticStyle = 1;
+    public static int cosmeticStyle = 1;
 
     private ModConfig() {}
 
@@ -36,6 +38,7 @@ public final class ModConfig {
                 uiDimLevel = data.uiDimLevel == 0 ? 2 : Math.max(1, Math.min(4, data.uiDimLevel));
                 starfallEnabled = data.starfallEnabled;
                 starfallDensity = Math.max(0, Math.min(100, data.starfallDensity));
+                cosmeticStyle = Math.max(0, Math.min(3, data.cosmeticStyle));
             }
         } catch (Exception exception) {
             System.err.println("[VEX Utility] Could not load config: " + exception.getMessage());
@@ -55,6 +58,7 @@ public final class ModConfig {
             data.uiDimLevel = uiDimLevel;
             data.starfallEnabled = starfallEnabled;
             data.starfallDensity = starfallDensity;
+            data.cosmeticStyle = cosmeticStyle;
             Files.writeString(FILE, GSON.toJson(data));
         } catch (IOException exception) {
             System.err.println("[VEX Utility] Could not save config: " + exception.getMessage());
