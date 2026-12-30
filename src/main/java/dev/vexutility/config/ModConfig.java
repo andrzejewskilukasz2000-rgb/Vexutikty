@@ -1,0 +1,56 @@
+package dev.vexutility.config;
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import net.fabricmc.loader.api.FabricLoader;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+public final class ModConfig {
+    private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
+    private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("vexutility.json");
+
+    public static boolean highlighterEnabled = false;
+    public static int highlighterColor = 0xB66CFF;
+    public static float outlineWidth = 2.0F;
+
+    private ModConfig() {}
+
+    public static void load() {
+        if (!Files.exists(FILE)) {
+            save();
+            return;
+        }
+        try {
+            Data data = GSON.fromJson(Files.readString(FILE), Data.class);
+            if (data != null) {
+                highlighterEnabled = data.highlighterEnabled;
+                highlighterColor = data.highlighterColor & 0xFFFFFF;
+                outlineWidth = Math.max(1.0F, Math.min(4.0F, data.outlineWidth));
+            }
+        } catch (Exception exception) {
+            System.err.println("[Vex Utility] Could not load config: " + exception.getMessage());
+        }
+    }
+
+    public static void save() {
+        try {
+            Files.createDirectories(FILE.getParent());
+            Data data = new Data();
+            data.highlighterEnabled = highlighterEnabled;
+            data.highlighterColor = highlighterColor;
+            data.outlineWidth = outlineWidth;
+            Files.writeString(FILE, GSON.toJson(data));
+        } catch (IOException exception) {
+            System.err.println("[Vex Utility] Could not save config: " + exception.getMessage());
+        }
+    }
+
+    private static final class Data {
+        boolean highlighterEnabled = false;
+        int highlighterColor = 0xB66CFF;
+        float outlineWidth = 2.0F;
+    }
+}
