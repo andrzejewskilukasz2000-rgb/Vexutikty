@@ -43,7 +43,8 @@ public final class VexUtilityScreen extends Screen {
         drawNavigation(g, x, y, mouseX, mouseY);
         if (selectedTab == 0) drawModules(g, x, y, mouseX, mouseY);
         else if (selectedTab == 1) drawAppearance(g, x, y, mouseX, mouseY);
-        else drawSkySettings(g, x, y, mouseX, mouseY);
+        else if (selectedTab == 2) drawSkySettings(g, x, y, mouseX, mouseY);
+        else drawCosmetics(g, x, y, mouseX, mouseY);
         drawFooter(g, x, y, mouseX, mouseY);
     }
 
@@ -60,6 +61,7 @@ public final class VexUtilityScreen extends Screen {
         drawNavItem(g, x, y + 73, "MODULES", 0, mx, my);
         drawNavItem(g, x, y + 108, "APPEARANCE", 1, mx, my);
         drawNavItem(g, x, y + 143, "SKY FX", 2, mx, my);
+        drawNavItem(g, x, y + 178, "COSMETICS", 3, mx, my);
         g.drawString(font, "CLIENT", x + 17, y + 190, 0xFF71697D, false);
         g.drawString(font, "Fabric 1.21.11", x + 17, y + 205, MUTED, false);
         g.drawString(font, "VEX / BUILD", x + 17, y + PANEL_H - 25, 0xFF756C80, false);
@@ -149,6 +151,26 @@ public final class VexUtilityScreen extends Screen {
         g.drawString(font, "Saved automatically", left + 15, y + 257, 0xFF777080, false);
     }
 
+    private void drawCosmetics(GuiGraphics g, int x, int y, int mx, int my) {
+        int left = x + 136;
+        g.drawString(font, "COSMETICS", left, y + 22, TEXT, false);
+        g.drawString(font, "Personal visual effects. Only you can see them.", left, y + 37, MUTED, false);
+        String[] names = {"OFF", "VIOLET AURA", "MINT AURORA", "GOLDEN PIXELS"};
+        String[] descriptions = {"All cosmetic particles disabled", "Soft violet sparkles around the screen edges", "Cool mint particles with a calm glow", "Warm golden pixel sparks"};
+        int cardY = y + 65;
+        drawCard(g, left, cardY, 304, 102, inside(mx, my, left, cardY, 304, 102));
+        g.drawString(font, "EQUIPPED EFFECT", left + 15, cardY + 14, MUTED, false);
+        g.drawString(font, names[ModConfig.cosmeticStyle], left + 15, cardY + 35, TEXT, false);
+        g.drawString(font, descriptions[ModConfig.cosmeticStyle], left + 15, cardY + 55, MUTED, false);
+        drawStepButton(g, left + 205, cardY + 70, "<", inside(mx, my, left + 205, cardY + 70, 25, 24), true);
+        drawStepButton(g, left + 267, cardY + 70, ">", inside(mx, my, left + 267, cardY + 70, 25, 24), true);
+        int previewY = cardY + 113;
+        drawCard(g, left, previewY, 304, 58, false);
+        g.drawString(font, "LIVE IN-GAME", left + 15, previewY + 12, TEXT, false);
+        g.drawString(font, "Tiny animated particles, no gameplay impact.", left + 15, previewY + 30, MUTED, false);
+        g.drawString(font, "Saved automatically", left + 15, y + 257, 0xFF777080, false);
+    }
+
     private void drawFooter(GuiGraphics g, int x, int y, int mx, int my) {
         int closeX = x + PANEL_W - 91;
         int closeY = y + PANEL_H - 38;
@@ -196,6 +218,7 @@ public final class VexUtilityScreen extends Screen {
         if (inside(mouseX, mouseY, x + 10, y + 73, 96, 27)) { selectedTab = 0; return true; }
         if (inside(mouseX, mouseY, x + 10, y + 108, 96, 27)) { selectedTab = 1; return true; }
         if (inside(mouseX, mouseY, x + 10, y + 143, 96, 27)) { selectedTab = 2; return true; }
+        if (inside(mouseX, mouseY, x + 10, y + 178, 96, 27)) { selectedTab = 3; return true; }
 
         int left = x + 136;
         if (selectedTab == 0) {
@@ -220,7 +243,7 @@ public final class VexUtilityScreen extends Screen {
                 ModConfig.save();
                 return true;
             }
-        } else {
+        } else if (selectedTab == 2) {
             int cardY = y + 65;
             if (inside(mouseX, mouseY, left, cardY, 304, 65)) {
                 ModConfig.starfallEnabled = !ModConfig.starfallEnabled;
@@ -235,6 +258,18 @@ public final class VexUtilityScreen extends Screen {
             }
             if (inside(mouseX, mouseY, left + 267, densityY + 27, 25, 24) && ModConfig.starfallDensity < 100) {
                 ModConfig.starfallDensity = Math.min(100, ModConfig.starfallDensity + 5);
+                ModConfig.save();
+                return true;
+            }
+        } else {
+            int cardY = y + 65;
+            if (inside(mouseX, mouseY, left + 205, cardY + 70, 25, 24)) {
+                ModConfig.cosmeticStyle = (ModConfig.cosmeticStyle + 3) % 4;
+                ModConfig.save();
+                return true;
+            }
+            if (inside(mouseX, mouseY, left + 267, cardY + 70, 25, 24)) {
+                ModConfig.cosmeticStyle = (ModConfig.cosmeticStyle + 1) % 4;
                 ModConfig.save();
                 return true;
             }
