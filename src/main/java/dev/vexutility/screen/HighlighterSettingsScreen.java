@@ -11,7 +11,7 @@ public final class HighlighterSettingsScreen extends Screen {
     private float openProgress;
 
     public HighlighterSettingsScreen(Screen parent) {
-        super(Component.literal("Highlighter settings"));
+        super(Component.literal("ESP settings"));
         this.parent = parent;
     }
 
@@ -29,7 +29,7 @@ public final class HighlighterSettingsScreen extends Screen {
         g.fill(x - 1, y - 1, x + w + 1, y + h + 1, 0xFF9B5CFF);
         g.fill(x, y, x + w, y + h, 0xF510121C);
         g.fill(x + 1, y + 1, x + w - 1, y + 3, 0xFFB77AFF);
-        g.drawString(font, "HIGHLIGHTER", x + 16, y + 16, 0xFFF2E8FF, false);
+        g.drawString(font, "ESP", x + 16, y + 16, 0xFFF2E8FF, false);
         g.drawString(font, "VISUAL APPEARANCE", x + 16, y + 34, 0xFF92869E, false);
 
         int rowX = x + 14;
