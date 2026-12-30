@@ -10,8 +10,8 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
 public final class VexUtilityScreen extends Screen {
-    private static final int PANEL_W = 464;
-    private static final int PANEL_H = 292;
+    private static final int PANEL_W = 520;
+    private static final int PANEL_H = 330;
     private static final int ACCENT = 0xFFB77AFF;
     private static final int TEXT = 0xFFF2EDF8;
     private static final int MUTED = 0xFF9B93A8;
@@ -34,11 +34,14 @@ public final class VexUtilityScreen extends Screen {
 
         int x = panelX();
         int y = panelY();
-        g.fill(x - 1, y - 1, x + PANEL_W + 1, y + PANEL_H + 1, 0xFF7042A0);
+        g.fill(x - 3, y - 3, x + PANEL_W + 3, y + PANEL_H + 3, 0xFF251B31);
+        g.fill(x - 1, y - 1, x + PANEL_W + 1, y + PANEL_H + 1, 0xFF8954B5);
         g.fill(x, y, x + PANEL_W, y + PANEL_H, 0xF510111A);
         g.fill(x, y, x + PANEL_W, y + 3, ACCENT);
-        g.fill(x, y + 3, x + 116, y + PANEL_H, 0xFF14131E);
-        g.fill(x + 115, y + 3, x + 116, y + PANEL_H, 0xFF30263D);
+        g.fill(x + 128, y + 3, x + PANEL_W, y + 4, 0xFF392A49);
+        g.fill(x + PANEL_W - 3, y + 3, x + PANEL_W, y + PANEL_H - 3, 0xFF292033);
+        g.fill(x, y + 3, x + 128, y + PANEL_H, 0xFF14131E);
+        g.fill(x + 127, y + 3, x + 128, y + PANEL_H, 0xFF30263D);
 
         drawBrand(g, x, y);
         drawNavigation(g, x, y, mouseX, mouseY);
@@ -50,49 +53,49 @@ public final class VexUtilityScreen extends Screen {
     }
 
     private void drawBrand(GuiGraphics g, int x, int y) {
-        g.fill(x + 16, y + 17, x + 43, y + 44, 0xFF342344);
-        g.fill(x + 20, y + 21, x + 39, y + 40, 0xFF9A5BD0);
-        g.drawCenteredString(font, "V", x + 29, y + 26, 0xFFFFFFFF);
-        g.drawString(font, "VEX", x + 51, y + 19, TEXT, false);
-        g.drawString(font, "UTILITY CLIENT", x + 51, y + 32, MUTED, false);
-        g.fill(x + 15, y + 57, x + 101, y + 58, 0xFF30283A);
+        g.fill(x + 17, y + 17, x + 45, y + 45, 0xFF342344);
+        g.fill(x + 21, y + 21, x + 41, y + 41, 0xFF9A5BD0);
+        g.drawCenteredString(font, "V", x + 31, y + 27, 0xFFFFFFFF);
+        g.drawString(font, "VEX", x + 54, y + 18, TEXT, false);
+        g.drawString(font, "UTILITY CLIENT", x + 54, y + 33, MUTED, false);
+        g.fill(x + 15, y + 57, x + 112, y + 58, 0xFF30283A);
     }
 
     private void drawNavigation(GuiGraphics g, int x, int y, int mx, int my) {
-        drawNavItem(g, x, y + 73, "MODULES", 0, mx, my);
-        drawNavItem(g, x, y + 108, "APPEARANCE", 1, mx, my);
-        drawNavItem(g, x, y + 143, "SKY FX", 2, mx, my);
-        drawNavItem(g, x, y + 178, "COSMETICS", 3, mx, my);
-        g.drawString(font, "CLIENT", x + 17, y + 190, 0xFF71697D, false);
-        g.drawString(font, "Fabric 1.21.11", x + 17, y + 205, MUTED, false);
-        g.drawString(font, "VEX / BUILD", x + 17, y + PANEL_H - 25, 0xFF756C80, false);
+        drawNavItem(g, x, y + 76, "MODULES", 0, mx, my);
+        drawNavItem(g, x, y + 113, "APPEARANCE", 1, mx, my);
+        drawNavItem(g, x, y + 150, "SKY FX", 2, mx, my);
+        drawNavItem(g, x, y + 187, "COSMETICS", 3, mx, my);
+        g.drawString(font, "CLIENT", x + 18, y + 211, 0xFF71697D, false);
+        g.drawString(font, "Fabric 1.21.11", x + 18, y + 226, MUTED, false);
+        g.drawString(font, "VEX / BUILD", x + 18, y + PANEL_H - 25, 0xFF756C80, false);
     }
 
     private void drawNavItem(GuiGraphics g, int x, int y, String label, int tab, int mx, int my) {
         boolean active = selectedTab == tab;
-        boolean hover = inside(mx, my, x + 10, y, 96, 27);
+        boolean hover = inside(mx, my, x + 12, y, 104, 29);
         if (active) {
-            g.fill(x + 10, y, x + 106, y + 27, 0xFF352544);
+            g.fill(x + 10, y, x + 116, y + 27, 0xFF352544);
             g.fill(x + 10, y + 5, x + 12, y + 22, ACCENT);
         } else if (hover) {
             g.fill(x + 10, y, x + 106, y + 27, 0xFF211E2A);
         }
-        g.drawString(font, label, x + 22, y + 9, active ? TEXT : MUTED, false);
+        g.drawString(font, label, x + 25, y + 10, active ? TEXT : MUTED, false);
     }
 
     private void drawModules(GuiGraphics g, int x, int y, int mx, int my) {
-        int left = x + 136;
+        int left = x + 150;
         g.drawString(font, "MODULES", left, y + 22, TEXT, false);
         g.drawString(font, "Manage your visual tools", left, y + 37, MUTED, false);
         drawStatus(g, x + PANEL_W - 104, y + 20, "CLIENT READY", true);
 
         int cardY = y + 65;
-        drawCard(g, left, cardY, 304, 70, inside(mx, my, left, cardY, 304, 70));
+        drawCard(g, left, cardY, 350, 70, inside(mx, my, left, cardY, 304, 70));
         g.fill(left + 14, cardY + 16, left + 17, cardY + 54, ACCENT);
         g.drawString(font, "ESP", left + 28, cardY + 15, TEXT, false);
         g.drawString(font, "Player outline renderer", left + 28, cardY + 31, MUTED, false);
         g.drawString(font, "Highlights loaded player entities", left + 28, cardY + 47, 0xFFB7AFC1, false);
-        drawToggle(g, left + 242, cardY + 24, ModConfig.highlighterEnabled);
+        drawToggle(g, left + 286, cardY + 24, ModConfig.highlighterEnabled);
 
         int settingsY = cardY + 80;
         drawCard(g, left, settingsY, 304, 43, inside(mx, my, left, settingsY, 304, 43));
@@ -116,14 +119,14 @@ public final class VexUtilityScreen extends Screen {
         g.drawString(font, "BACKGROUND DIM", left + 15, cardY + 15, TEXT, false);
         g.drawString(font, "Controls how dark the game looks behind the menu.", left + 15, cardY + 32, MUTED, false);
         g.drawString(font, "LEVEL  " + ModConfig.uiDimLevel + " / 4", left + 15, cardY + 62, ACCENT, false);
-        drawStepButton(g, left + 237, cardY + 57, "-", inside(mx, my, left + 237, cardY + 57, 25, 24), ModConfig.uiDimLevel > 1);
-        drawStepButton(g, left + 267, cardY + 57, "+", inside(mx, my, left + 267, cardY + 57, 25, 24), ModConfig.uiDimLevel < 4);
+        drawStepButton(g, left + 278, cardY + 57, "-", inside(mx, my, left + 237, cardY + 57, 25, 24), ModConfig.uiDimLevel > 1);
+        drawStepButton(g, left + 310, cardY + 57, "+", inside(mx, my, left + 267, cardY + 57, 25, 24), ModConfig.uiDimLevel < 4);
 
         int previewY = cardY + 105;
         drawCard(g, left, previewY, 304, 67, false);
         g.drawString(font, "VEX PURPLE", left + 15, previewY + 13, TEXT, false);
         g.drawString(font, "Minimal dark surfaces with violet accents.", left + 15, previewY + 30, MUTED, false);
-        g.fill(left + 15, previewY + 48, left + 289, previewY + 51, 0xFF33283F);
+        g.fill(left + 15, previewY + 48, left + 335, previewY + 51, 0xFF33283F);
         g.fill(left + 15, previewY + 48, left + 94, previewY + 51, ACCENT);
     }
 
@@ -217,10 +220,10 @@ public final class VexUtilityScreen extends Screen {
         if (event.button() != 0) return super.mouseClicked(event, doubleClick);
         int x = panelX();
         int y = panelY();
-        if (inside(mouseX, mouseY, x + 10, y + 73, 96, 27)) { selectedTab = 0; return true; }
-        if (inside(mouseX, mouseY, x + 10, y + 108, 96, 27)) { selectedTab = 1; return true; }
-        if (inside(mouseX, mouseY, x + 10, y + 143, 96, 27)) { selectedTab = 2; return true; }
-        if (inside(mouseX, mouseY, x + 10, y + 178, 96, 27)) { selectedTab = 3; return true; }
+        if (inside(mouseX, mouseY, x + 12, y + 76, 104, 29)) { selectedTab = 0; return true; }
+        if (inside(mouseX, mouseY, x + 12, y + 113, 104, 29)) { selectedTab = 1; return true; }
+        if (inside(mouseX, mouseY, x + 12, y + 150, 104, 29)) { selectedTab = 2; return true; }
+        if (inside(mouseX, mouseY, x + 12, y + 187, 104, 29)) { selectedTab = 3; return true; }
 
         int left = x + 136;
         if (selectedTab == 0) {
