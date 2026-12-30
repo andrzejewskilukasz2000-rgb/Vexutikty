@@ -38,7 +38,7 @@ public final class PlayerLocatorModule {
         if (!ModConfig.playerLocatorEnabled
                 || client.level == null
                 || client.player ==
-null ) }
+null ) {
             return;
         }
 
